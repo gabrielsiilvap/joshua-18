@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImagePlate from "../components/ImagePlate.astro";
+import Tag from "../components/Tag.astro";
+import Reveal from "../components/Reveal.astro";
+
+const steps = [
+  {
+    n: "01",
+    word: "Go",
+    ref: "Josh 18:4",
+    quote: "“Appoint three men from each tribe, and I will send them out.”",
+    teaching:
+      "Before anyone could possess anything, someone had to go and look with their own eyes. Inheritance isn't received by proxy — it required a body that would walk it.",
+  },
+  {
+    n: "02",
+    word: "Look",
+    ref: "Josh 18:8",
+    quote: "“Go through the land and write a description of it.”",
+    teaching:
+      "Seeing is not scrolling. The survey party couldn't report on land they hadn't stood on themselves. Looking asks for a patience most of us have stopped practicing.",
+  },
+  {
+    n: "03",
+    word: "Describe",
+    ref: "Josh 18:9",
+    quote: "“They wrote a description of it by towns in seven parts, in a book.”",
+    teaching:
+      "A vague call isn't enough for possession. The tribes needed particulars — town by town, boundary by boundary. Description turns a feeling into a plan someone can actually act on.",
+  },
+  {
+    n: "04",
+    word: "Return",
+    ref: "Josh 18:9",
+    quote: "“They returned to Joshua at the camp at Shiloh.”",
+    teaching:
+      "The survey party didn't stay in the land they'd scouted. They came back to the ones who sent them. What God shows you in private still has to be brought back into community.",
+  },
+  {
+    n: "05",
+    word: "Be Sent",
+    ref: "Josh 18:10",
+    quote: "“Joshua cast lots for them and distributed the land.”",
+    teaching:
+      "The portion was named, cast, and given — then each tribe had to actually go and take hold of what was now, officially, theirs. Being sent is the whole point of going.",
+  },
+];
+---
+
+<Layout
+  title="The Motion"
+  description="Go, look, describe, return, be sent — the survey-party motion of Joshua 18, expanded."
+>
+  <section class="band">
+    <div class="wrap">
+      <Tag label="The Motion" />
+      <h1 class="display-1" style="font-size:clamp(2.5rem,7vw,6rem)">Go. Look. Describe.<br />Return. Be sent.</h1>
+      <p class="lede primary" style="margin-top:1.5rem">
+        Before Israel could possess what had been promised, Joshua sent a survey party to walk
+        it, name it, and bring word back. It's the same motion this generation is asked to take —
+        not a slogan, a sequence.
+      </p>
+    </div>
+  </section>
+
+  {steps.map((s, i) => (
+    <section class={`band ${i % 2 === 0 ? "light" : ""}`}>
+      <div class="wrap cols-2 motion-block">
+        <Reveal>
+          <span class="step__n" style="font-size:1.2rem">{s.n}</span>
+          <h2 class="display-2" style="font-size:clamp(2rem,5vw,3.75rem);margin-top:.5rem">{s.word}</h2>
+          <p class="mono" style="margin-top:1rem">{s.ref}</p>
+          <p class="lede primary" style="margin-top:1rem;font-style:italic">{s.quote}</p>
+          <p class="lede primary" style="margin-top:1.25rem">{s.teaching}</p>
+        </Reveal>
+        <Reveal index={1}>
+          <ImagePlate ratio="4 / 5" placeholderLabel={`[ FULL-BLEED B&W FILM — ${s.word.toUpperCase()} ]`} />
+        </Reveal>
+      </div>
+    </section>
+  ))}
+
+  <section class="band alt manifesto">
+    <div class="wrap">
+      <Tag label="The Manifesto" />
+      <h2 class="visually-hidden">The Manifesto</h2>
+      <ul class="manifesto__list">
+        <li>We do not admire the promise from the edge.</li>
+        <li>We go until we've seen it with our own eyes.</li>
+        <li>We describe what's actually there — not what we hoped for.</li>
+        <li>We return before we're sent again.</li>
+        <li>We call inheritance what was given, not what was earned.</li>
+        <li>We call possession a responsibility, not a reward.</li>
+        <li>We are not waiting for someone else's yes.</li>
+        <li>The land has already been divided.</li>
+        <li class="word-red">Go take hold of your portion.</li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .motion-block { align-items: center; }
+  .manifesto__list { margin-top: 2.5rem; }
+  .manifesto__list li {
+    font-family: var(--f-disp);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    font-size: clamp(1.4rem, 3.6vw, 2.4rem);
+    padding-block: .5rem;
+  }
+</style>

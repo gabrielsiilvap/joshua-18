@@ -1,0 +1,13 @@
+---
+interface Props {
+  index?: number;
+  as?: string;
+  class?: string;
+}
+const { index = 0, as = "div", class: className = "" } = Astro.props;
+const Tag = as;
+---
+
+<Tag data-reveal style={`--i:${index}`} class={className}>
+  <slot />
+</Tag>

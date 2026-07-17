@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Tag from "../components/Tag.astro";
+import Reveal from "../components/Reveal.astro";
+---
+
+<Layout
+  title="Take Your Place"
+  description="Register for Joshua 18 — a YWAM young leaders gathering. Dates, cost, and what's included, plus the registration form."
+>
+  <section class="band">
+    <div class="wrap">
+      <Tag label="Register" />
+      <h1 class="display-1" style="font-size:clamp(2.5rem,7vw,6rem)">Take your place.</h1>
+      <p class="lede primary" style="margin-top:1.5rem">
+        No platform to earn. No stage to win. Just a room, a motion, and a portion waiting to be
+        taken hold of.
+      </p>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <h2 class="visually-hidden">Practical Information</h2>
+      <div class="practical">
+        <div class="practical__row">
+          <span class="mono">Dates</span>
+          <span class="practical__value">[[ DATES ]]</span>
+        </div>
+        <div class="practical__row">
+          <span class="mono">Cost</span>
+          <span class="practical__value">[[ COST ]]</span>
+        </div>
+        <div class="practical__row">
+          <span class="mono">What's Included</span>
+          <span class="practical__value">[[ WHAT'S INCLUDED ]]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <Reveal>
+        <Tag label="The Form" />
+        <h2 class="visually-hidden">Registration Form</h2>
+        <form class="reg-form" action="[[ FORM EMBED URL ]]" method="POST">
+          <div class="reg-form__field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+          <div class="reg-form__field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+          <div class="reg-form__field">
+            <label for="role">Age or role</label>
+            <input id="role" name="role" type="text" required placeholder="e.g. 22 · YWAM Manila" />
+            <p class="reg-form__hint">However you'd describe it right now.</p>
+          </div>
+          <div class="reg-form__field">
+            <label for="why">Why now?</label>
+            <textarea id="why" name="why" rows="4" required></textarea>
+            <p class="reg-form__hint">Short is fine. Honest is better.</p>
+          </div>
+          <button class="btn red" type="submit">Submit your name</button>
+          <p class="reg-form__note mono">
+            [[ FORM EMBED URL ]] — replace this form's action with your form service endpoint
+            (Formspree, Google Forms, etc.) before launch.
+          </p>
+        </form>
+      </Reveal>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .practical { border-top: 1px solid var(--line); }
+  .practical__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+    gap: 1.5rem;
+  }
+  .practical__value {
+    font-family: var(--f-mono);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: .85rem;
+    color: var(--fg);
+    text-align: right;
+  }
+
+  .reg-form { max-width: 42rem; margin-top: 2.5rem; display: grid; gap: 1.75rem; }
+  .reg-form__field { display: grid; gap: .6rem; }
+  .reg-form__field label {
+    font-family: var(--f-mono);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .72rem;
+    color: var(--fg-soft);
+  }
+  .reg-form__field input,
+  .reg-form__field textarea {
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: .9em 1em;
+    font-family: var(--f-body);
+    font-size: 1rem;
+    color: var(--fg);
+  }
+  .reg-form__field input:focus-visible,
+  .reg-form__field textarea:focus-visible {
+    outline: 2px solid var(--red-hi);
+    outline-offset: 2px;
+  }
+  .reg-form__hint {
+    font-family: var(--f-mono);
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    opacity: .75;
+  }
+  .reg-form__note {
+    color: var(--fg-soft);
+    opacity: .7;
+    font-size: .62rem;
+    line-height: 1.6;
+  }
+  .reg-form .btn { justify-self: start; }
+</style>

@@ -1,0 +1,51 @@
+---
+const base = import.meta.env.BASE_URL;
+const links = [
+  { href: `${base}gathering`, label: "The Gathering" },
+  { href: `${base}motion`, label: "The Motion" },
+  { href: `${base}register`, label: "Register" },
+];
+---
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__inner">
+    <a href={base} class="nav__mark">Joshua 18</a>
+    <div class="nav__links">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navOverlay">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span id="navToggleLabel">Menu</span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay">
+  <a href={base}>Joshua 18</a>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+</div>
+
+<script>
+  const toggle = document.getElementById("navToggle");
+  const label = document.getElementById("navToggleLabel");
+  const overlay = document.getElementById("navOverlay");
+
+  function open() {
+    document.documentElement.classList.add("nav-open");
+    toggle?.setAttribute("aria-expanded", "true");
+    if (label) label.textContent = "Close";
+  }
+  function shut() {
+    document.documentElement.classList.remove("nav-open");
+    toggle?.setAttribute("aria-expanded", "false");
+    if (label) label.textContent = "Menu";
+  }
+
+  toggle?.addEventListener("click", () => {
+    document.documentElement.classList.contains("nav-open") ? shut() : open();
+  });
+  overlay?.querySelectorAll("a").forEach((a) => a.addEventListener("click", shut));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") shut();
+  });
+</script>

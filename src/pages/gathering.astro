@@ -1,0 +1,117 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ImagePlate from "../components/ImagePlate.astro";
+import Tag from "../components/Tag.astro";
+import Steps from "../components/Steps.astro";
+import Reveal from "../components/Reveal.astro";
+
+const base = import.meta.env.BASE_URL;
+
+const rhythm = [
+  { n: "01", word: "Go", gloss: "Come ready to be sent, not just to sit.", ref: "" },
+  { n: "02", word: "Look", gloss: "Honest space to see where you actually are.", ref: "" },
+  { n: "03", word: "Describe", gloss: "Put words to what's forming in you.", ref: "" },
+  { n: "04", word: "Return", gloss: "Bring it back into the room, not just your own head.", ref: "" },
+  { n: "05", word: "Be Sent", gloss: "Leave with a portion, not just a memory.", ref: "" },
+];
+---
+
+<Layout
+  title="The Gathering"
+  description="Joshua 18 is a gathering for young leaders — presence-centered, sending-shaped. What it is, who it's for, and the rhythm of the days."
+>
+  <section class="band">
+    <div class="wrap cols-2" style="align-items:center">
+      <Reveal>
+        <Tag label="The Gathering" />
+        <h1 class="display-1" style="font-size:clamp(2.5rem,7vw,6rem)">What we're<br />gathering for.</h1>
+      </Reveal>
+      <Reveal index={1}>
+        <ImagePlate ratio="4 / 5" placeholderLabel="[ FULL-BLEED B&W FILM — THE ROOM ]" />
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap cols-2">
+      <Reveal>
+        <Tag label="What It Is" />
+        <h2 class="display-3">A gathering, not a conference.</h2>
+      </Reveal>
+      <Reveal index={1}>
+        <p class="lede primary">
+          Joshua 18 is a young leaders gathering — presence-centered, sending-shaped. It isn't
+          built around a platform or a stage. It's built around worship, teaching, and space
+          honest enough to hear what you're actually being called toward.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap cols-2">
+      <Reveal>
+        <Tag label="Who It's For" />
+        <h2 class="display-3">Leaders who haven't fully stepped in yet.</h2>
+      </Reveal>
+      <Reveal index={1}>
+        <p class="lede primary">
+          For emerging leaders inside YWAM and beyond who sense a call they haven't fully stepped
+          into. If you know something has been entrusted to you and you're ready to stop
+          circling the edge of it, this room is for you.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <Reveal>
+        <Tag label="The Rhythm" />
+        <h2 class="display-3">The days follow the same shape as the motion.</h2>
+      </Reveal>
+      <Steps steps={rhythm} />
+    </div>
+  </section>
+
+  <section class="band light">
+    <div class="wrap">
+      <Reveal>
+        <Tag label="Where & When" />
+        <h2 class="visually-hidden">Where and When</h2>
+        <div class="practical">
+          <div class="practical__row">
+            <span class="mono">Dates</span>
+            <span class="practical__value">[[ DATES TBC ]]</span>
+          </div>
+          <div class="practical__row">
+            <span class="mono">Location</span>
+            <span class="practical__value">[[ LOCATION TBC ]]</span>
+          </div>
+        </div>
+        <p class="lede primary" style="margin-top:2rem">
+          More details soon. Register your interest now and we'll send word as soon as they're set.
+        </p>
+        <a class="btn red" href={`${base}register`} style="margin-top:2rem;display:inline-flex">Take your place</a>
+      </Reveal>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .practical { border-top: 1px solid var(--line); margin-top: 2rem; }
+  .practical__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .practical__value {
+    font-family: var(--f-mono);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: .85rem;
+    color: var(--fg);
+  }
+</style>

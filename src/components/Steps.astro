@@ -1,0 +1,25 @@
+---
+interface Step {
+  n: string;
+  word: string;
+  gloss: string;
+  ref?: string;
+}
+interface Props {
+  steps: Step[];
+}
+const { steps } = Astro.props;
+---
+
+<ol class="steps">
+  {steps.map((s, i) => (
+    <li class="step" data-reveal style={`--i:${i}`}>
+      <span class="step__n">{s.n}</span>
+      <div>
+        <p class="step__word">{s.word}</p>
+        <p class="step__gloss">{s.gloss}</p>
+        {s.ref && <span class="step__ref">{s.ref}</span>}
+      </div>
+    </li>
+  ))}
+</ol>
